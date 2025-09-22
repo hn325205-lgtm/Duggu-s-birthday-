@@ -15,25 +15,30 @@
   body{margin:0; color:var(--text); background:#0e0a0e; overflow:hidden; font-family:ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,"Noto Sans","Helvetica Neue",sans-serif}
 
   /* Background visuals — force click-through and low layer */
-  .mesh{position:fixed; inset:0; z-index:0; pointer-events:none; background:
-    radial-gradient(50vmax 50vmax at 10% 20%, rgba(255,59,129,.35), transparent 60%),
-    radial-gradient(45vmax 45vmax at 90% 10%, rgba(255,123,179,.28), transparent 60%),
-    radial-gradient(55vmax 55vmax at 50% 100%, rgba(255,193,217,.30), transparent 60%),
-    linear-gradient(180deg, #160f16, #140e14 40%, #100b10)}
-  canvas.bg,canvas.confetti{position:fixed; inset:0; pointer-events:none}
-  canvas.bg{z-index:1} canvas.confetti{z-index:2}
+  .mesh,
+  canvas.bg,
+  canvas.confetti,
+  .balloons,
+  .cakeBox {
+    position:fixed;
+    inset:0;
+    pointer-events:none !important;
+    z-index:0 !important;
+  }
+  canvas.bg{z-index:1 !important}
+  canvas.confetti{z-index:2 !important}
 
   /* Frame */
-  .wrap{position:fixed; inset:0; display:flex; align-items:center; justify-content:center; padding: clamp(10px, 4vw, 28px); z-index:3}
+  .wrap{position:fixed; inset:0; display:flex; align-items:center; justify-content:center; padding: clamp(10px, 4vw, 28px); z-index:10}
   .card{
     position:relative; width:min(980px,100%); height:min(92vh,780px);
     background:var(--glass); border:1px solid var(--glass-border); border-radius: clamp(14px, 3vw, 24px);
     backdrop-filter: blur(14px) saturate(120%); -webkit-backdrop-filter: blur(14px) saturate(120%);
     box-shadow: 0 10px 30px rgba(0,0,0,0.35), inset 0 0 0 1px rgba(255,255,255,0.08); overflow:hidden;
-    z-index:5; /* ensure above canvases */
+    z-index:20;
   }
 
-  /* Header always top for gestures */
+  /* Header */
   .bar{position:absolute; top:0; left:0; right:0; height:56px; display:flex; align-items:center; justify-content:space-between;
     padding:0 clamp(10px,3vw,16px); background:linear-gradient(180deg, rgba(255,255,255,.10), rgba(255,255,255,.02));
     border-bottom:1px solid rgba(255,255,255,.22); z-index:50}
@@ -43,7 +48,7 @@
   #tapHint{display:inline-block; font-size: clamp(11px, 3.2vw, 12px); padding:6px 10px; border-radius:9px; background:rgba(0,0,0,.35)}
 
   /* Layout */
-  .main{position:absolute; inset:56px 0 0 0; display:grid; grid-auto-rows:minmax(0,auto); grid-template-rows:auto auto auto 1fr}
+  .main{position:absolute; inset:56px 0 0 0; display:grid; grid-auto-rows:minmax(0,auto); grid-template-rows:auto auto auto 1fr; z-index:40}
   @media (min-width:900px){
     .main{grid-template-columns:0.95fr 1.05fr; grid-template-rows:1fr 1fr}
     .section.quiz1{grid-column:1 / span 2; grid-row:1}
@@ -54,22 +59,20 @@
   .section{position:relative; min-height:0; border-bottom:1px solid rgba(255,255,255,.16)}
   .section:last-child{border-bottom:none}
 
-  /* Critical: all decorative overlays click-through and below */
-  .balloons,.cakeBox{pointer-events:none; z-index:1}
-
   /* Balloons */
-  .balloons{position:absolute; top:10px; left:0; right:0; display:flex; justify-content:center; gap: clamp(10px, 6vw, 30px); opacity:.92}
+  .balloons{top:10px; left:0; right:0; display:flex; justify-content:center; gap: clamp(10px, 6vw, 30px); opacity:.92}
   .balloon{width: clamp(46px, 18vw, 90px); animation: floatY 5.5s ease-in-out infinite; filter: drop-shadow(0 6px 8px rgba(0,0,0,.25))}
   .balloon:nth-child(2){animation-delay:.8s} .balloon:nth-child(3){animation-delay:1.5s}
   @keyframes floatY{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
 
   /* Quiz 1 */
-  .quiz{position:relative; display:flex; flex-direction:column; align-items:center; text-align:center; padding: clamp(14px, 5vw, 28px); gap: clamp(12px, 3vw, 18px); z-index:40}
+  .quiz{position:relative; display:flex; flex-direction:column; align-items:center; text-align:center; padding: clamp(14px, 5vw, 28px); gap: clamp(12px, 3vw, 18px); z-index:60}
   .quiz h2{margin:6px 0 0; font-size: clamp(22px, 6.6vw, 32px); background: linear-gradient(90deg, #fff, var(--accent2), var(--accent)); -webkit-background-clip:text; -webkit-text-fill-color:transparent;}
   .q{font-size: clamp(15px, 4.8vw, 18px); opacity:.95}
   .btns{display:flex; gap: clamp(10px, 4vw, 16px); margin-top:6px; position:relative}
   .yes,.no{padding: clamp(10px, 3.8vw, 12px) clamp(14px, 6vw, 18px); border-radius:14px; border:1px solid rgba(255,255,255,.3); background: rgba(255,255,255,.10); color:#fff; font-size: clamp(14px, 4.2vw, 16px); cursor:pointer; transition: transform .15s ease, background .2s ease, box-shadow .2s ease; box-shadow:0 6px 18px rgba(0,0,0,.25)}
-  .yes{position:relative; z-index:60} /* above everything */
+  .yes{position:relative; z-index:1000} 
+  .no{position:absolute;}
   .yes:hover{transform:translateY(-1px); background:rgba(255,59,129,.35); box-shadow:0 10px 24px rgba(255,59,129,.25)}
   .no.running{position:absolute}
   .seal{font-size: clamp(11px, 3.4vw, 13px); opacity:.85}
@@ -77,7 +80,7 @@
   .success.show{display:flex}
 
   /* Quiz 2 */
-  .quiz2{padding: clamp(14px, 5vw, 28px); display:none; z-index:30}
+  .quiz2{padding: clamp(14px, 5vw, 28px); display:none; z-index:60}
   .quiz2.show{display:block}
   .qcard{background: rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.22); border-radius:16px; padding: clamp(12px, 4vw, 16px); margin-top:10px}
   .qtitle{font-weight:700; margin:0 0 8px; font-size: clamp(16px, 4.8vw, 18px)}
@@ -94,17 +97,16 @@
   .typewriter span{background:linear-gradient(90deg,var(--accent),var(--accent2),var(--accent3)); -webkit-background-clip:text; -webkit-text-fill-color:transparent;}
 
   /* Gallery */
-  .galleryWrap{position:relative; height:min(58vh,520px)}
-  #slideshow{position:absolute; inset:0; overflow:hidden; opacity:0; transition:opacity .7s ease; z-index:20; pointer-events:none}
+  .galleryWrap{position:relative; height:min(58vh,520px); z-index:70}
+  #slideshow{position:absolute; inset:0; overflow:hidden; opacity:0; transition:opacity .7s ease; pointer-events:none; z-index:80}
   #slideshow.show{opacity:1; pointer-events:auto}
-  #slideshow .slide{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:center; opacity:0; transition:opacity 1s ease}
+  #slideshow .slide{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:center; opacity:0; transition:opacity 1s ease; min-width:100%; min-height:100%}
   #slideshow .slide.active{opacity:1}
-  .prev,.next{cursor:pointer; position:absolute; top:50%; transform:translateY(-50%); padding:8px 10px; color:#fff; font-size: clamp(26px, 6.5vw, 34px); background:rgba(0,0,0,.35); border-radius:10px; user-select:none; z-index:25; min-width:44px; min-height:44px}
+  .prev,.next{cursor:pointer; position:absolute; top:50%; transform:translateY(-50%); padding:8px 10px; color:#fff; font-size: clamp(26px, 6.5vw, 34px); background:rgba(0,0,0,.35); border-radius:10px; user-select:none; z-index:100; min-width:44px; min-height:44px}
   .prev{left:10px} .next{right:10px}
   .prev:hover,.next:hover{background:rgba(0,0,0,.55)}
 
-  /* Cake (decorative) */
-  .cakeBox{position:absolute; bottom:8px; left:50%; transform:translateX(-50%); pointer-events:none}
+  /* Cake */
   .cake{width: clamp(140px, 52vw, 220px); height: clamp(120px, 38vw, 180px); position:relative}
   .layer{width:100%; height:33%; background:#ff7bb3; border-radius:10px; position:absolute; left:0; box-shadow: inset 0 -8px 0 rgba(255,255,255,.15)}
   .layer.bottom{bottom:0} .layer.middle{bottom:33%; transform:scale(.88); left:6%} .layer.top{bottom:66%; transform:scale(.76); left:12%}
@@ -112,7 +114,7 @@
   .flame{position:absolute; top:-18px; left:50%; transform: translateX(-50%); width: clamp(10px, 3vw, 14px); height: clamp(16px, 5vw, 20px); background: radial-gradient(ellipse at center, #ffd1e6 0%, #ff3b81 70%, rgba(255,59,129,.4) 100%); border-radius:50%; animation:flicker .22s infinite alternate; filter:blur(.3px)}
   @keyframes flicker{from{transform:translateX(-50%) scale(1)} to{transform:translateX(-50%) scale(1.07)}}
 
-  /* Ensure SVGs ignore input too */
+  /* Ensure SVGs ignore input */
   svg[role="img"], .balloon{pointer-events:none}
 </style>
 </head>
@@ -198,95 +200,4 @@
             <img src="pics/pic2.jpg" class="slide" alt="Slide 2">
             <img src="pics/pic3.jpg" class="slide" alt="Slide 3">
             <img src="pics/pic4.jpg" class="slide" alt="Slide 4">
-            <img src="pics/pic5.jpg" class="slide" alt="Slide 5">
-            <img src="pics/pic6.jpg" class="slide" alt="Slide 6">
-          </div>
-
-          <div class="cakeBox" aria-hidden="true">
-            <div class="cake">
-              <div class="layer top"></div>
-              <div class="layer middle"></div>
-              <div class="layer bottom"></div>
-              <div class="candle"><div class="flame"></div></div>
-            </div>
-          </div>
-        </div>
-      </section>
-    </div>
-
-    <audio id="myAudio" preload="auto" loop>
-      <source src="aud.mp3" type="audio/mpeg">
-    </audio>
-  </div>
-</div>
-
-<script>
-/* Ensure YES always above and clickable */
-(function(){
-  const quiz = document.getElementById('quiz1');
-  const yes = document.getElementById('yesBtn');
-  const no = document.getElementById('noBtn');
-  const succ = document.getElementById('success1');
-  const q2 = document.getElementById('quiz2');
-
-  // Force stacking to top
-  yes.style.position = 'relative';
-  yes.style.zIndex = 1000;
-
-  function moveNo(){
-    no.classList.add('running');
-    const rect = quiz.getBoundingClientRect();
-    const nx = Math.random()*(rect.width-90);
-    const ny = Math.random()*(rect.height-50);
-    no.style.left = nx+'px';
-    no.style.top = ny+'px';
-  }
-  no.addEventListener('pointerover', moveNo);
-  no.addEventListener('pointerdown', moveNo);
-  no.addEventListener('click', e=> e.preventDefault());
-
-  yes.addEventListener('click', ()=>{
-    succ.classList.add('show');
-    shootConfettiBurst();
-    setTimeout(()=> { q2.classList.add('show'); }, 600);
-  });
-})();
-
-/* Slideshow controls */
-(function(){
-  const slides = Array.from(document.querySelectorAll('#slideshow .slide'));
-  const prevBtn = document.querySelector('#slideshow .prev');
-  const nextBtn = document.querySelector('#slideshow .next');
-  let idx=0, timer=null, AUTO=4200;
-
-  function show(i){ slides[idx].classList.remove('active'); idx=(i+slides.length)%slides.length; slides[idx].classList.add('active'); }
-  function next(){ show(idx+1); pauseAuto(); }
-  function prev(){ show(idx-1); pauseAuto(); }
-  function startAuto(){ stopAuto(); timer=setInterval(()=>show(idx+1), AUTO); }
-  function stopAuto(){ if(timer){ clearInterval(timer); timer=null; } }
-  function pauseAuto(){ stopAuto(); setTimeout(startAuto, 6000); }
-
-  prevBtn.addEventListener('click', prev);
-  nextBtn.addEventListener('click', next);
-  const obs=new MutationObserver(()=>{ if(document.getElementById('slideshow').classList.contains('show')){ startAuto(); obs.disconnect(); }});
-  obs.observe(document.getElementById('slideshow'), {attributes:true});
-})();
-
-/* Confetti minimal */
-const c = document.getElementById('confettiCanvas'); const cx = c.getContext('2d');
-function rs(){ c.width=innerWidth; c.height=innerHeight } addEventListener('resize', rs, {passive:true}); rs();
-let pcs=[];
-function tick(){ cx.clearRect(0,0,c.width,c.height); for(const p of pcs){ p.y+=p.vy; p.x+=p.vx; p.r+=0.05; if(p.y>c.height+20) p.y=-10; cx.save(); cx.translate(p.x,p.y); cx.rotate(p.r); cx.fillStyle=p.c; cx.fillRect(-p.s/2,-p.s/2,p.s,p.s); cx.restore(); } requestAnimationFrame(tick) }
-function shootConfettiBurst(){ const cols=['#ff3b81','#ff7bb3','#ffc1d9','#ffd1e6','#ffffff']; for(let i=0;i<120;i++){ pcs.push({x:innerWidth/2,y:innerHeight/3,vx:(Math.random()-0.5)*6,vy:Math.random()*-6-2,s:3+Math.random()*4,r:Math.random()*Math.PI,c:cols[(Math.random()*cols.length)|0]}); } }
-tick();
-
-/* Audio unlock quick */
-(function(){
-  const a=document.getElementById('myAudio'); const b=document.getElementById('audioBtn'); const h=document.getElementById('tapHint'); let on=false;
-  async function play(){try{await a.play(); on=true; b.setAttribute('aria-pressed','true'); b.textContent='Pause music'; h.style.display='none';}catch(e){h.style.display='inline-block';}}
-  b.addEventListener('click', async()=>{ if(!on){await play()} else {a.pause(); on=false; b.setAttribute('aria-pressed','false'); b.textContent='Play music';} });
-  document.querySelector('.bar').addEventListener('click', play, {once:true});
-})();
-</script>
-</body>
-  </html>
+            <img src
